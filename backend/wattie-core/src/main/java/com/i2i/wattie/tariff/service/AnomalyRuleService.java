@@ -8,8 +8,8 @@ import com.i2i.wattie.home.repository.EventLogRepository;
 import com.i2i.wattie.tariff.model.ApplianceBreachState;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ignite.client.ClientCache;
-import org.apache.ignite.client.IgniteClient;
+import org.apache.ignite.Ignite;
+import org.apache.ignite.IgniteCache;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -23,13 +23,18 @@ public class AnomalyRuleService {
 
     private static final String CACHE_NAME = "applianceBreachStates";
 
-    private final IgniteClient igniteClient;
+    private final Ignite ignite;
     private final ApplianceRepository applianceRepository;
     private final EventLogRepository eventLogRepository;
     private final AiNotificationService aiNotificationService;
 
-    private ClientCache<Long, ApplianceBreachState> cache() {
-        return igniteClient.getOrCreateCache(CACHE_NAME);
+    private IgniteCache<Long, ApplianceBreachState> cache() {
+        if (ignite == null) return null;
+        try {
+            return ignite.getOrCreateCache(CACHE_NAME);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     @org.springframework.transaction.annotation.Transactional
@@ -39,7 +44,9 @@ public class AnomalyRuleService {
         Appliance appliance = applianceRepository.findById(applianceId).orElse(null);
         if (appliance == null || appliance.getSafeLimitWatts() == null) return;
 
-        ClientCache<Long, ApplianceBreachState> breachCache = cache();
+        IgniteCache<Long, ApplianceBreachState> breachCache = cache();
+        if (breachCache == null) return;
+
         ApplianceBreachState state = breachCache.get(applianceId);
         if (state == null) {
             state = new ApplianceBreachState(applianceId, 0, false);

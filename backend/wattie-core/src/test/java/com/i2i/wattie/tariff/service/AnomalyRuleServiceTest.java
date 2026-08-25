@@ -7,8 +7,8 @@ import com.i2i.wattie.home.entity.Home;
 import com.i2i.wattie.home.repository.ApplianceRepository;
 import com.i2i.wattie.home.repository.EventLogRepository;
 import com.i2i.wattie.tariff.model.ApplianceBreachState;
-import org.apache.ignite.client.ClientCache;
-import org.apache.ignite.client.IgniteClient;
+import org.apache.ignite.Ignite;
+import org.apache.ignite.IgniteCache;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,10 +27,10 @@ import static org.mockito.Mockito.*;
 class AnomalyRuleServiceTest {
 
     @Mock
-    private IgniteClient igniteClient;
+    private Ignite ignite;
 
     @Mock
-    private ClientCache<Long, ApplianceBreachState> cache;
+    private IgniteCache<Long, ApplianceBreachState> cache;
 
     @Mock
     private ApplianceRepository applianceRepository;
@@ -59,7 +59,7 @@ class AnomalyRuleServiceTest {
         testAppliance.setSafeLimitWatts(new BigDecimal("1500.00"));
         testAppliance.setHome(testHome);
 
-        lenient().when(igniteClient.<Long, ApplianceBreachState>getOrCreateCache("applianceBreachStates")).thenReturn(cache);
+        lenient().when(ignite.<Long, ApplianceBreachState>getOrCreateCache("applianceBreachStates")).thenReturn(cache);
     }
 
     @Test

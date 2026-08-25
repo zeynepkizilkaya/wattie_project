@@ -1,23 +1,20 @@
 package com.i2i.wattie.common.config;
 
+import org.apache.ignite.Ignite;
 import org.apache.ignite.Ignition;
-import org.apache.ignite.client.IgniteClient;
-import org.apache.ignite.configuration.ClientConfiguration;
-import org.springframework.beans.factory.annotation.Value;
+import org.apache.ignite.configuration.IgniteConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class IgniteConfig {
 
-    @Value("${ignite.addresses:localhost:10800}")
-    private String igniteAddresses;
-
-    @Bean
-    public IgniteClient igniteClient() {
-        ClientConfiguration cfg = new ClientConfiguration()
-                .setAddresses(igniteAddresses);
-
-        return Ignition.startClient(cfg);
+    @Bean(destroyMethod = "close")
+    public Ignite ignite() {
+        IgniteConfiguration cfg = new IgniteConfiguration();
+        cfg.setIgniteInstanceName("wattie-ignite-node");
+        cfg.setClientMode(false);
+        cfg.setMetricsLogFrequency(0);
+        return Ignition.start(cfg);
     }
 }

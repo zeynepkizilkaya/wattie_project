@@ -40,3 +40,8 @@ desktop.ini
 *.zip
 *.tar.gz
 *.7z
+
+# Ignite local work directory
+ignite/
+**/ignite/
+

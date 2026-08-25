@@ -1,8 +1,8 @@
 package com.i2i.wattie.telemetry.service;
 
 import com.i2i.wattie.telemetry.model.HomeState;
-import org.apache.ignite.client.ClientCache;
-import org.apache.ignite.client.IgniteClient;
+import org.apache.ignite.Ignite;
+import org.apache.ignite.IgniteCache;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -14,23 +14,23 @@ public class IgniteStateService {
 
     private static final String CACHE_NAME = "homeStates";
 
-    private final IgniteClient igniteClient;
+    private final Ignite ignite;
 
-    public IgniteStateService(IgniteClient igniteClient) {
-        this.igniteClient = igniteClient;
+    public IgniteStateService(Ignite ignite) {
+        this.ignite = ignite;
     }
 
-    private ClientCache<Long, HomeState> cache() {
-        if (igniteClient == null) return null;
+    private IgniteCache<Long, HomeState> cache() {
+        if (ignite == null) return null;
         try {
-            return igniteClient.getOrCreateCache(CACHE_NAME);
+            return ignite.getOrCreateCache(CACHE_NAME);
         } catch (Exception e) {
             return null;
         }
     }
 
     public void initializeHomeState(Long homeId) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return;
 
         HomeState state = new HomeState(
@@ -45,7 +45,7 @@ public class IgniteStateService {
     }
 
     public HomeState getHomeState(Long homeId) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return null;
         return cache.get(homeId);
     }
@@ -55,7 +55,7 @@ public class IgniteStateService {
             BigDecimal deltaKwh,
             BigDecimal deltaCost
     ) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return;
 
         HomeState state = cache.get(homeId);
@@ -88,7 +88,7 @@ public class IgniteStateService {
             Long applianceId,
             BigDecimal watts
     ) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return;
 
         HomeState state = cache.get(homeId);
@@ -110,7 +110,7 @@ public class IgniteStateService {
     }
 
     public Map<Long, BigDecimal> getAppliancePowerWatts(Long homeId) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return new HashMap<>();
 
         HomeState state = cache.get(homeId);
@@ -121,7 +121,7 @@ public class IgniteStateService {
     }
 
     public void setPenaltyActive(Long homeId, boolean active) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return;
 
         HomeState state = cache.get(homeId);
@@ -132,7 +132,7 @@ public class IgniteStateService {
     }
 
     public void setAppliancePoweredOn(Long homeId, Long applianceId, boolean poweredOn) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return;
 
         HomeState state = cache.get(homeId);
@@ -149,7 +149,7 @@ public class IgniteStateService {
     }
 
     public boolean isAppliancePoweredOn(Long homeId, Long applianceId) {
-        ClientCache<Long, HomeState> cache = cache();
+        IgniteCache<Long, HomeState> cache = cache();
         if (cache == null) return false;
 
         HomeState state = cache.get(homeId);
