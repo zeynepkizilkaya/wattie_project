@@ -36,7 +36,7 @@ The platform uses an event-driven, reactive microservices architecture powered b
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Local Getting Started
 
 ### Prerequisites
 
@@ -73,6 +73,27 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
+
+---
+
+## ☁️ Render Backend Deployment
+
+To deploy `wattie-core` to Render as a Web Service:
+
+1. **New Web Service** $\rightarrow$ Connect Repository `zeynepkizilkaya/wattie_project`.
+2. **Root Directory**: `backend/wattie-core`
+3. **Environment**: `Docker` (Render automatically uses `backend/wattie-core/Dockerfile`).
+4. **Environment Variables**:
+
+| Variable Name | Example Value / Description | Required? |
+|---|---|---|
+| `PORT` | `10000` (Render sets automatically) | Yes |
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<render-db-host>:5432/wattie` | Yes |
+| `SPRING_DATASOURCE_USERNAME` | `<db-user>` | Yes |
+| `SPRING_DATASOURCE_PASSWORD` | `<db-password>` | Yes |
+| `SPRING_KAFKA_BOOTSTRAP_SERVERS` | `<kafka-host>:9092` | Yes |
+| `IGNITE_ADDRESSES` | `<ignite-host>:10800` | Yes |
+| `GEMINI_API_KEY` | `<your-gemini-api-key>` | Optional |
 
 ---
 
