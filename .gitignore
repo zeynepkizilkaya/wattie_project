@@ -1,0 +1,42 @@
+# Environment files & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs & Cache
+dist/
+build/
+target/
+*.jar
+*.war
+.vite/
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# OS System files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Package archives
+*.zip
+*.tar.gz
+*.7z

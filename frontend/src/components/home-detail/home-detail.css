@@ -1,0 +1,425 @@
+/* Compact Sleek Neighborhood House Pill Overlay */
+.neighborhood-house-pill {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(124, 158, 255, 0.35);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+  min-width: 90px;
+  max-width: 160px;
+  user-select: none;
+}
+
+[data-theme="light"] .neighborhood-house-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.neighborhood-house-pill:hover {
+  transform: scale(1.06);
+  border-color: var(--arc);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.3);
+}
+
+.neighborhood-house-pill.selected {
+  border-color: var(--arc);
+  background: rgba(30, 41, 59, 0.96);
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="light"] .neighborhood-house-pill.selected {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.25);
+}
+
+.neighborhood-house-pill.warning {
+  border-color: var(--clr-warning);
+}
+
+.neighborhood-house-pill.penalty {
+  border-color: var(--danger);
+}
+
+.neighborhood-house-pill .pill-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1.2;
+}
+
+.neighborhood-house-pill .pill-sub {
+  font-size: 10px;
+  color: var(--arc);
+  font-weight: 600;
+}
+
+.home-detail-page {
+  min-height: 100vh;
+  background: var(--void);
+  padding-bottom: 6vw;
+}
+
+.home-detail-loading,
+.home-detail-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-2);
+}
+
+.home-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 5vw 18px;
+  border-bottom: 1px solid var(--panel-border);
+  flex-wrap: wrap;
+}
+
+.home-detail-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.home-detail-title h1 {
+  font-size: 24px;
+  color: var(--text-1);
+}
+
+/* View Mode Switcher Toggle (Single line, no text wrapping) */
+.view-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.view-mode-toggle .toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-mode-toggle .toggle-btn.active {
+  background: var(--arc-dim);
+  color: var(--arc);
+  border: 1px solid var(--arc);
+}
+
+/* Kat & Oda Planı Container */
+.floorplan-view-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--panel-solid);
+  min-height: 480px;
+}
+
+.floorplan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.floorplan-header h3 {
+  font-size: 16px;
+  color: var(--text-1);
+}
+
+.floor-filter-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.floor-chip {
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  color: var(--text-2);
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.floor-chip.active {
+  background: var(--arc-dim);
+  border-color: var(--arc);
+  color: var(--arc);
+  font-weight: 600;
+}
+
+.floorplan-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.floorplan-room-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.floorplan-room-card.has-anomaly {
+  border-color: var(--danger);
+}
+
+.room-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-card-head .room-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.room-card-head .room-kw {
+  font-size: 15px;
+  color: var(--volt);
+}
+
+.room-devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--panel-solid);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.room-device-item:hover {
+  background: var(--arc-dim);
+}
+
+.room-device-item .name {
+  color: var(--text-1);
+}
+
+.room-device-item .watt {
+  color: var(--text-2);
+}
+
+.anomaly-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+.home-detail-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  padding: 26px 5vw 0;
+}
+
+.home-detail-viewer {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-solid);
+  min-height: 480px;
+}
+
+.house3d-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  position: relative;
+}
+
+.home-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.appliance-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  max-height: 620px;
+  padding: 20px;
+  background: var(--panel-solid);
+}
+
+.appliance-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.appliance-list-header h3 {
+  font-size: 16px;
+  color: var(--text-1);
+}
+
+.btn-small {
+  background: var(--arc-dim);
+  border: 1px solid var(--arc);
+  color: var(--arc);
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease;
+}
+
+.appliance-list-scroll {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.appliance-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.appliance-row-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--panel-border);
+  background: var(--panel-solid);
+  color: var(--text-1);
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.appliance-row-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 13.5px;
+  gap: 2px;
+  color: var(--text-1);
+}
+
+.appliance-row-name small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.appliance-row-watt {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.appliance-row-status {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.appliance-row-status.ok { color: var(--current); background: var(--current-dim); }
+.appliance-row-status.warn { color: var(--clr-warning); background: var(--clr-warning-dim); }
+.appliance-row-status.anomalous { color: var(--danger); background: var(--danger-dim); }
+
+.home-detail-bottom {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  padding: 24px 5vw 0;
+}
+
+.chart-panel, .advisory-panel {
+  padding: 22px;
+  background: var(--panel-solid);
+}
+
+.chart-panel h3, .advisory-header h3 {
+  font-size: 15px;
+  color: var(--text-1);
+}
+
+.advisory-item {
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--panel-solid);
+}
+
+.advisory-item h4 {
+  font-size: 13.5px;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+
+.advisory-item p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+@media (max-width: 980px) {
+  .home-detail-body,
+  .home-detail-bottom {
+    grid-template-columns: 1fr;
+  }
+}
